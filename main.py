@@ -1,4 +1,4 @@
-import skyfield; from skyfield.api import load; import time; import numpy as np; import settings; from datetime import timedelta
+import skyfield; from skyfield.api import load; import time; import numpy as np; import settings; from datetime import timedelta; import ui
 
 ts = load.timescale()
 
@@ -21,17 +21,19 @@ sun = planets["SUN"]
 PlanetData = [mercury, venus, earth, mars, jupiter, saturn, uranus, neptune, sun]
 s=0
 def PosUpdate ():
-    global s
-    s = s +10
-    t = ts.now() + s
-    if settings.update:
+   # global s
+    #s = s +10
+    t = ts.now() #+ s
+    if ui.update:
         for i in range(len(PlanetData)):
-            if settings.barycentric == False :
+            # PlanetVel[i] = 
+            if settings.barycentric == False:
                 PlanetPos[i] = (PlanetData[i]-sun).at(t).position.au
-            else:
+                print(PlanetPos)
+
+            if settings.barycentric == True:
                 PlanetPos[i] = (PlanetData[i]).at(t).position.au
-            print("in pos update")
-            print(PlanetPos)
+            
 
 
 
