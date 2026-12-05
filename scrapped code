@@ -1,0 +1,9 @@
+    if ui.update:
+
+        for i in range(len(PlanetData)):
+            PlanetVel[i] = (PlanetData[i]).at(t).velocity
+            if settings.barycentric == False:
+                PlanetPos[i] = (PlanetData[i]-sun).at(t).position.au
+
+            if settings.barycentric == True:
+                PlanetPos[i] = (PlanetData[i]).at(t).position.au # scrapped bary code
