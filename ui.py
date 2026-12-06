@@ -8,7 +8,6 @@ def update(evt):
         update = True
     else:
         update = False
-    #print(update)
 checkbox(bind=update, text="update", update=True)
 
 
