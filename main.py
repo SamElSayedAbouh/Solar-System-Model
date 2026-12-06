@@ -25,9 +25,9 @@ s=0
 
 
 
-t = ts.now()
 
 ## it is hashed out as it is computationally inefficnet. the array below are the results. I will work on efficency soon
+# t = ts.now()
 # for i in range (len(PlanetData)): #loop to gather the perihilion adn aphelion of each planet relative to the sun
 #     a = OrbitalTime[i-1]
 #     l = np.empty((0,3))
@@ -52,9 +52,9 @@ PlanetRaRp = np.array([[[-0.11028281, -0.40462035, -0.20472091], [0.07899937, 0.
 
 
 def PosUpdate ():
-    global s
-    s = s +10
-    t = ts.now() + s
+    #global s
+    #s = s +10
+    t = ts.now() #+ s
     if ui.update:
 
         for i in range(len(PlanetData)):
