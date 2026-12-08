@@ -1,4 +1,4 @@
-import main; import ui; import settings; from vpython import *
+import main; import ui; import settings; from vpython import *; 
 
 scene.width = 1920   # Default is 640
 scene.height = 1080   # Default is 400
@@ -11,11 +11,13 @@ saturn = sphere(pos=vector(*main.PlanetPos[5]), radius=(200*3.8926e-4), color=co
 uranus = sphere(pos=vector(*main.PlanetPos[6]), radius=(800*1.6953e-4), color=color.blue)
 neptune = sphere(pos=vector(*main.PlanetPos[7]), radius=(1500*1.6459e-4), color=color.red)
 sun = sphere(pos=vector(*main.PlanetPos[8]), radius=(10*4.6505e-3), color=color.yellow)
-#scene.autoscale = True 
-#scene.camera.follow(earth)
+
+
+el =  curve(pos=(main.EllipseData[1]), color=color.yellow, radius = 0.05)
+
 scene.camera.follow(None)
 
-PlanetVar = [mercury, venus, earth, mars, jupiter, saturn, uranus, neptune, sun]
+PlanetVar = [mercury, venus, earth, mars, jupiter, saturn, uranus, neptune, sun] #create a update thing and move this and the main.planet pos into it
 
 ui.update
 
@@ -24,7 +26,7 @@ while True:
 
     main.PosUpdate()
     for i in range(len(PlanetVar)):
-        PlanetVar[i].pos = vector(*main.PlanetPos[i])
-    rate(60)
+        PlanetVar[i].pos = vector(*main.PlanetPos[i]) #updates planet pos
+    rate(60) #update frequency of the app itself
 
 
